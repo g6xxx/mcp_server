@@ -173,12 +173,28 @@ content-length: 175
 
 - Мои команды сборки и запуска:
 
+Мой Dockerfile (`starter/Dockerfile`):
+
+```
+FROM python:3.14-slim
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY server.py tools.py schedule.json ./
+
+EXPOSE 8000
+
+CMD ["python", "server.py", "--host", "0.0.0.0", "--port", "8000"]
+```
+
 Сборка Docker-образа из папки `starter/` (сам `Dockerfile` лежит в `starter/Dockerfile`):
 ```bash
 docker build -t club-mcp .
 ```
 
-Запуск контейнера (запускала в сodespaces):
+Запуск контейнера (запускала в GitHub Codespaces, это облачная виртуальная машина с Docker):
 ```bash
 docker run -d --name club-mcp-server -p 127.0.0.1:8000:8000 club-mcp
 ```
